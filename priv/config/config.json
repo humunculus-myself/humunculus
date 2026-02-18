@@ -1,0 +1,16 @@
+{
+  "active": true,
+  "executor": {
+    "backend": "firecracker"
+  },
+  "models": {
+    "base": "openrouter/anthropic/claude-3.5-haiku",
+    "coding": "openrouter/anthropic/claude-3.5-sonnet"
+  },
+  "security": {
+    "bind_to_localhost": false,
+    "require_auth": true
+  },
+  "staged": false,
+  "version": 9
+}

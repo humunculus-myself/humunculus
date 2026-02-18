@@ -1,4 +1,4 @@
-defmodule Humunculus.Repo.Migrations.InitializeAndAddAuthenticationResourcesAndAddPasswordAuthenticationAndAddPasswordAuthAndAddMagicLinkAuth do
+defmodule Homunculus.Repo.Migrations.InitializeAndAddAuthenticationResourcesAndAddPasswordAuthenticationAndAddPasswordAuthAndAddMagicLinkAuth do
   @moduledoc """
   Updates resources based on their most recent snapshots.
 

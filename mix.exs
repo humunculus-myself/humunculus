@@ -1,9 +1,9 @@
-defmodule Humunculus.MixProject do
+defmodule Homunculus.MixProject do
   use Mix.Project
 
   def project do
     [
-      app: :humunculus,
+      app: :homunculus,
       version: "0.1.0",
       elixir: "~> 1.15",
       elixirc_paths: elixirc_paths(Mix.env()),
@@ -21,7 +21,7 @@ defmodule Humunculus.MixProject do
   # Type `mix help compile.app` for more information.
   def application do
     [
-      mod: {Humunculus.Application, []},
+      mod: {Homunculus.Application, []},
       extra_applications: [:logger, :runtime_tools]
     ]
   end
@@ -78,6 +78,7 @@ defmodule Humunculus.MixProject do
        compile: false,
        depth: 1},
       {:swoosh, "~> 1.16"},
+      {:hermes_mcp, "~> 0.14.1"},
       {:req, "~> 0.5"},
       {:telemetry_metrics, "~> 1.0"},
       {:telemetry_poller, "~> 1.0"},
@@ -101,10 +102,10 @@ defmodule Humunculus.MixProject do
       "ecto.reset": ["ecto.drop", "ecto.setup"],
       test: ["ash.setup --quiet", "test"],
       "assets.setup": ["tailwind.install --if-missing", "esbuild.install --if-missing"],
-      "assets.build": ["compile", "tailwind humunculus", "esbuild humunculus"],
+      "assets.build": ["compile", "tailwind homunculus", "esbuild homunculus"],
       "assets.deploy": [
-        "tailwind humunculus --minify",
-        "esbuild humunculus --minify",
+        "tailwind homunculus --minify",
+        "esbuild homunculus --minify",
         "phx.digest"
       ],
       precommit: ["compile --warnings-as-errors", "deps.unlock --unused", "format", "test"]

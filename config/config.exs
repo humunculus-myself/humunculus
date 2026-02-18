@@ -9,11 +9,11 @@ import Config
 
 config :ash_oban, pro?: false
 
-config :humunculus, Oban,
+config :homunculus, Oban,
   engine: Oban.Engines.Basic,
   notifier: Oban.Notifiers.Postgres,
   queues: [default: 10],
-  repo: Humunculus.Repo,
+  repo: Homunculus.Repo,
   plugins: [{Oban.Plugins.Cron, []}]
 
 config :ash,
@@ -57,21 +57,21 @@ config :spark,
     "Ash.Domain": [section_order: [:resources, :policies, :authorization, :domain, :execution]]
   ]
 
-config :humunculus,
-  ecto_repos: [Humunculus.Repo],
+config :homunculus,
+  ecto_repos: [Homunculus.Repo],
   generators: [timestamp_type: :utc_datetime],
-  ash_domains: [Humunculus.Accounts],
+  ash_domains: [Homunculus.Accounts],
   ash_authentication: [return_error_on_invalid_magic_link_token?: true]
 
 # Configure the endpoint
-config :humunculus, HumunculusWeb.Endpoint,
+config :homunculus, HomunculusWeb.Endpoint,
   url: [host: "localhost"],
   adapter: Bandit.PhoenixAdapter,
   render_errors: [
-    formats: [html: HumunculusWeb.ErrorHTML, json: HumunculusWeb.ErrorJSON],
+    formats: [html: HomunculusWeb.ErrorHTML, json: HomunculusWeb.ErrorJSON],
     layout: false
   ],
-  pubsub_server: Humunculus.PubSub,
+  pubsub_server: Homunculus.PubSub,
   live_view: [signing_salt: "D1xVP3Bm"]
 
 # Configure the mailer
@@ -81,12 +81,12 @@ config :humunculus, HumunculusWeb.Endpoint,
 #
 # For production it's recommended to configure a different adapter
 # at the `config/runtime.exs`.
-config :humunculus, Humunculus.Mailer, adapter: Swoosh.Adapters.Local
+config :homunculus, Homunculus.Mailer, adapter: Swoosh.Adapters.Local
 
 # Configure esbuild (the version is required)
 config :esbuild,
   version: "0.25.4",
-  humunculus: [
+  homunculus: [
     args:
       ~w(js/app.js --bundle --target=es2022 --outdir=../priv/static/assets/js --external:/fonts/* --external:/images/* --alias:@=.),
     cd: Path.expand("../assets", __DIR__),
@@ -96,7 +96,7 @@ config :esbuild,
 # Configure tailwind (the version is required)
 config :tailwind,
   version: "4.1.12",
-  humunculus: [
+  homunculus: [
     args: ~w(
       --input=assets/css/app.css
       --output=priv/static/assets/css/app.css

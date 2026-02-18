@@ -1,4 +1,4 @@
-# Humunculus
+# Homunculus
 
 To start your Phoenix server:
 

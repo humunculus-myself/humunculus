@@ -2,14 +2,18 @@ import Config
 config :ash, policies: [show_policy_breakdowns?: true]
 
 # Configure your database
-config :humunculus, Humunculus.Repo,
+config :homunculus, Homunculus.Repo,
   username: "postgres",
   password: "postgres",
   hostname: "localhost",
-  database: "humunculus_dev",
+  database: "homunculus_dev",
   stacktrace: true,
   show_sensitive_data_on_connection_error: true,
   pool_size: 10
+
+# MCP Server Configuration
+# Set the Tidewave MCP server base URL
+config :homunculus, :tidewave_mcp, base_url: "http://localhost:4000/tidewave/mcp"
 
 # For development, we disable any cache and enable
 # debugging and code reloading.
@@ -17,7 +21,7 @@ config :humunculus, Humunculus.Repo,
 # The watchers configuration can be used to run external
 # watchers to your application. For example, we can use it
 # to bundle .js and .css sources.
-config :humunculus, HumunculusWeb.Endpoint,
+config :homunculus, HomunculusWeb.Endpoint,
   # Binding to loopback ipv4 address prevents access from other machines.
   # Change to `ip: {0, 0, 0, 0}` to allow access from other machines.
   http: [ip: {127, 0, 0, 1}],
@@ -26,8 +30,8 @@ config :humunculus, HumunculusWeb.Endpoint,
   debug_errors: true,
   secret_key_base: "k1GbfxqOIe1ZJb7sAvoIG/mcbgp4ClrYE9YMeA1X+IvcgPEAgjZ5GjmOi0Qu2V7+",
   watchers: [
-    esbuild: {Esbuild, :install_and_run, [:humunculus, ~w(--sourcemap=inline --watch)]},
-    tailwind: {Tailwind, :install_and_run, [:humunculus, ~w(--watch)]}
+    esbuild: {Esbuild, :install_and_run, [:homunculus, ~w(--sourcemap=inline --watch)]},
+    tailwind: {Tailwind, :install_and_run, [:homunculus, ~w(--watch)]}
   ]
 
 # ## SSL Support
@@ -54,7 +58,7 @@ config :humunculus, HumunculusWeb.Endpoint,
 # different ports.
 
 # Reload browser tabs when matching files change.
-config :humunculus, HumunculusWeb.Endpoint,
+config :homunculus, HomunculusWeb.Endpoint,
   live_reload: [
     web_console_logger: true,
     patterns: [
@@ -63,13 +67,13 @@ config :humunculus, HumunculusWeb.Endpoint,
       # Gettext translations
       ~r"priv/gettext/.*\.po$"E,
       # Router, Controllers, LiveViews and LiveComponents
-      ~r"lib/humunculus_web/router\.ex$"E,
-      ~r"lib/humunculus_web/(controllers|live|components)/.*\.(ex|heex)$"E
+      ~r"lib/homunculus_web/router\.ex$"E,
+      ~r"lib/homunculus_web/(controllers|live|components)/.*\.(ex|heex)$"E
     ]
   ]
 
 # Enable dev routes for dashboard and mailbox
-config :humunculus, dev_routes: true, token_signing_secret: "+feMy9jbE0qi8L5DyGTAFNTeXlKN25cX"
+config :homunculus, dev_routes: true, token_signing_secret: "+feMy9jbE0qi8L5DyGTAFNTeXlKN25cX"
 
 # Do not include metadata nor timestamps in development logs
 config :logger, :default_formatter, format: "[$level] $message\n"

@@ -98,7 +98,7 @@
     "global": null,
     "strategy": null
   },
-  "repo": "Elixir.Humunculus.Repo",
+  "repo": "Elixir.Homunculus.Repo",
   "schema": null,
   "table": "tokens"
 }

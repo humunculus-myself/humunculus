@@ -1,2 +1,2 @@
 ExUnit.start()
-Ecto.Adapters.SQL.Sandbox.mode(Humunculus.Repo, :manual)
+Ecto.Adapters.SQL.Sandbox.mode(Homunculus.Repo, :manual)
